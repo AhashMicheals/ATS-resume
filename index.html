@@ -1,0 +1,66 @@
+{% extends "base.html" %}
+
+{% block title %}Home - ATS Resume Analyzer{% endblock %}
+
+{% block content %}
+<div class="hero-section">
+    <div class="container">
+        <div class="hero-content">
+            <h1>AI-Powered ATS Resume Analyzer</h1>
+            <p class="hero-subtitle">Check if your resume is ATS-friendly and get instant feedback</p>
+            
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon">📄</div>
+                    <h3>Resume Upload</h3>
+                    <p>Upload your resume in PDF or DOCX format</p>
+                </div>
+                
+                <div class="feature-card">
+                    <div class="feature-icon">🤖</div>
+                    <h3>AI Analysis</h3>
+                    <p>Get AI-powered ATS score and detailed feedback</p>
+                </div>
+                
+                <div class="feature-card">
+                    <div class="feature-icon">📊</div>
+                    <h3>Score Prediction</h3>
+                    <p>Receive 0-100% compatibility score instantly</p>
+                </div>
+                
+                <div class="feature-card">
+                    <div class="feature-icon">✉️</div>
+                    <h3>Auto Notification</h3>
+                    <p>Shortlisted candidates get automatic email invites</p>
+                </div>
+            </div>
+            
+            <div class="cta-section">
+                <a href="/analyze" class="btn btn-primary btn-large">Analyze Your Resume Now</a>
+            </div>
+            
+            <div class="info-box">
+                <h3>How It Works</h3>
+                <div class="steps">
+                    <div class="step">
+                        <span class="step-number">1</span>
+                        <p>Upload your resume (PDF/DOCX)</p>
+                    </div>
+                    <div class="step">
+                        <span class="step-number">2</span>
+                        <p>AI analyzes your resume content</p>
+                    </div>
+                    <div class="step">
+                        <span class="step-number">3</span>
+                        <p>Get instant ATS score and feedback</p>
+                    </div>
+                    <div class="step">
+                        <span class="step-number">4</span>
+                        <p>Shortlisted? Receive interview invitation</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

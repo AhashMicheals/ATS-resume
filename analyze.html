@@ -1,0 +1,115 @@
+{% extends "base.html" %}
+
+{% block title %}Analyze Resume - ATS Resume Analyzer{% endblock %}
+
+{% block content %}
+<div class="analyze-section">
+    <div class="container">
+        <h1>Upload Your Resume</h1>
+        <p class="section-subtitle">Get instant ATS compatibility score and detailed feedback</p>
+        
+        <div class="upload-container">
+            <form id="uploadForm" enctype="multipart/form-data">
+                <div class="upload-box" id="uploadBox">
+                    <div class="upload-icon">📁</div>
+                    <p class="upload-text">Drag and drop your resume here</p>
+                    <p class="upload-subtext">or</p>
+                    <label for="resumeFile" class="btn btn-secondary">Choose File</label>
+                    <input type="file" id="resumeFile" name="resume" accept=".pdf,.docx" required>
+                    <p class="file-info">Supported formats: PDF, DOCX (Max 16MB)</p>
+                </div>
+                
+                <div id="fileName" class="file-name"></div>
+                
+                <button type="submit" class="btn btn-primary" id="analyzeBtn">
+                    <span id="btnText">Analyze Resume</span>
+                    <span id="btnLoader" class="loader" style="display: none;"></span>
+                </button>
+            </form>
+        </div>
+        
+        <div id="results" class="results-container" style="display: none;">
+            <div class="result-card">
+                <h2>Analysis Results</h2>
+                
+                <div class="candidate-info">
+                    <h3 id="candidateName"></h3>
+                    <p id="candidateEmail"></p>
+                    <p id="candidatePhone"></p>
+                </div>
+                
+                <div class="score-display">
+                    <div class="score-circle">
+                        <svg width="200" height="200">
+                            <circle cx="100" cy="100" r="90" fill="none" stroke="#e0e0e0" stroke-width="20"></circle>
+                            <circle id="scoreCircle" cx="100" cy="100" r="90" fill="none" stroke="#4CAF50" stroke-width="20" 
+                                    stroke-dasharray="565.48" stroke-dashoffset="565.48" transform="rotate(-90 100 100)"></circle>
+                        </svg>
+                        <div class="score-text">
+                            <span id="scoreValue">0</span>%
+                        </div>
+                    </div>
+                </div>
+                
+                <div id="statusMessage" class="status-message"></div>
+                
+                <div class="breakdown-section">
+                    <h3>Score Breakdown</h3>
+                    <div class="breakdown-grid">
+                        <div class="breakdown-item">
+                            <span class="breakdown-label">Keywords & Skills</span>
+                            <div class="progress-bar">
+                                <div id="keywordBar" class="progress-fill"></div>
+                            </div>
+                            <span id="keywordScore" class="breakdown-score">0/30</span>
+                        </div>
+                        
+                        <div class="breakdown-item">
+                            <span class="breakdown-label">Education</span>
+                            <div class="progress-bar">
+                                <div id="educationBar" class="progress-fill"></div>
+                            </div>
+                            <span id="educationScore" class="breakdown-score">0/20</span>
+                        </div>
+                        
+                        <div class="breakdown-item">
+                            <span class="breakdown-label">Experience</span>
+                            <div class="progress-bar">
+                                <div id="experienceBar" class="progress-fill"></div>
+                            </div>
+                            <span id="experienceScore" class="breakdown-score">0/25</span>
+                        </div>
+                        
+                        <div class="breakdown-item">
+                            <span class="breakdown-label">Format & Structure</span>
+                            <div class="progress-bar">
+                                <div id="formatBar" class="progress-fill"></div>
+                            </div>
+                            <span id="formatScore" class="breakdown-score">0/15</span>
+                        </div>
+                        
+                        <div class="breakdown-item">
+                            <span class="breakdown-label">AI Prediction</span>
+                            <div class="progress-bar">
+                                <div id="aiBar" class="progress-fill"></div>
+                            </div>
+                            <span id="aiScore" class="breakdown-score">0/10</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="suggestions-section">
+                    <h3>Recommendations</h3>
+                    <ul id="suggestionsList"></ul>
+                </div>
+                
+                <div id="emailStatus" class="email-status"></div>
+                
+                <button onclick="location.reload()" class="btn btn-secondary">Analyze Another Resume</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script src="{{ url_for('static', filename='js/analyze.js') }}"></script>
+{% endblock %}
